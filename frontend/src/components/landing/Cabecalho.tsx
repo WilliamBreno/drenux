@@ -40,6 +40,9 @@ export function Cabecalho() {
           DRENUX
         </a>
         <div className="flex items-center gap-5">
+          <Link to="/guia" className="l-link hidden text-[15px] md:inline">
+            Guia de início
+          </Link>
           <Link to="/login" className="l-link text-[15px]">
             Entrar
           </Link>

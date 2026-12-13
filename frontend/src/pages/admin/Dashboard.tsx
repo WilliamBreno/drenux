@@ -1,8 +1,9 @@
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import {
   Archive,
   Beaker,
+  BookOpen,
   Boxes,
   ClipboardList,
   CreditCard,
@@ -126,6 +127,14 @@ export function Dashboard() {
           )}
         </div>
         <div className="flex items-center gap-3">
+          <Link
+            to="/guia"
+            className="flex items-center gap-1.5 text-sm font-medium text-tinta-suave transition hover:text-acento"
+          >
+            <BookOpen className="size-4" aria-hidden />
+            <span className="hidden sm:inline">Guia de início</span>
+            <span className="sm:hidden">Guia</span>
+          </Link>
           <button
             onClick={alternarTema}
             aria-label={preferencia === 'escuro' ? 'Mudar pro modo claro' : 'Mudar pro modo escuro'}

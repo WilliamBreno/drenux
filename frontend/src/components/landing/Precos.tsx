@@ -158,7 +158,7 @@ export function Precos() {
           a taxa sai sozinha de cada pedido pago.
         </p>
         <p>
-          O Start não cobra nada, mas tem limite de 30 pedidos e 30 produtos por mês. Passou disso, o Basic também não
+          O Start não cobra nada, mas tem limite de 30 produtos cadastrados e 30 pedidos por mês. Passou disso, o Basic também não
           tem mensalidade.
         </p>
         <p>

@@ -55,8 +55,11 @@ export function Hero() {
           <Link to="/cadastro" className="l-botao l-botao--ouro">
             Criar loja grátis
           </Link>
+          <Link to="/guia" className="l-link text-[17px]">
+            Ver o guia de início
+          </Link>
           <a href="#planos" className="l-link text-[17px]">
-            Ver planos e preços
+            Planos e preços
           </a>
         </div>
         <ul

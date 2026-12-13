@@ -5,6 +5,7 @@ import { RedefinirSenha } from './pages/RedefinirSenha';
 import { Home } from './pages/Home';
 import { Planos } from './pages/Planos';
 import { CreditosImagens } from './pages/CreditosImagens';
+import { Guia } from './pages/Guia';
 import { CardapioPublico } from './pages/CardapioPublico';
 import { RastrearPedido } from './pages/RastrearPedido';
 import { GerenciarEntrega } from './pages/GerenciarEntrega';
@@ -45,6 +46,7 @@ function App() {
           <Route path="/" element={<Planos />} />
           <Route path="/inicio" element={<Home />} />
           <Route path="/creditos-imagens" element={<CreditosImagens />} />
+          <Route path="/guia" element={<Guia />} />
 
           <Route path="/login" element={<Login />} />
           <Route path="/cadastro" element={<Cadastro />} />
