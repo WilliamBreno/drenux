@@ -22,7 +22,10 @@ export function Fechamento() {
         </h2>
         <div className="mt-16 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <p className="l-revela max-w-[40ch] text-[17px] leading-snug md:text-[20px]" style={{ ['--l-ordem' as string]: 1 }}>
-            Monte o cardápio hoje, de graça. Quando quiser Pix automático, ative o Basic, também sem mensalidade.
+            Monte o cardápio hoje, de graça, conecte o Mercado Pago e comece a receber no Pix.{' '}
+            <Link to="/guia" className="l-link">
+              Veja o passo a passo no guia de início.
+            </Link>
           </p>
           <Link
             to="/cadastro"
@@ -47,6 +50,11 @@ export function Fechamento() {
             <li>
               <Link to="/cadastro" className="l-link text-[26px] text-[var(--l-ouro)] md:text-[34px]">
                 Criar loja grátis
+              </Link>
+            </li>
+            <li>
+              <Link to="/guia" className="l-link text-[26px] text-[var(--l-ouro)] md:text-[34px]">
+                Guia de início
               </Link>
             </li>
             <li>

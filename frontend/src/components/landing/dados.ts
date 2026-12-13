@@ -108,7 +108,7 @@ export const VANTAGENS = [
     foto: { src: '/landing/coxinha.jpg', alt: 'Coxinha de frango cortada ao meio num prato', w: 1000, h: 1333 },
     texto:
       'O pagamento cai direto na sua conta do Mercado Pago. Sem maquininha e sem conferir comprovante no WhatsApp: o pedido muda pra pago sozinho.',
-    fatos: ['Pix e cartão pelo Mercado Pago', 'Pedido confirmado automaticamente', 'A partir do Basic, sem mensalidade'],
+    fatos: ['Pix e cartão pelo Mercado Pago', 'Pedido confirmado automaticamente', 'No Start, sem comissão da Drenux'],
   },
   {
     frase: 'O carrinho vende junto',
@@ -137,7 +137,7 @@ export const PERGUNTAS = [
   },
   {
     p: 'É grátis mesmo pra começar?',
-    r: 'Sim. O Start não tem mensalidade nem taxa: até 30 produtos e 30 pedidos por mês, renovando todo mês. O cliente paga direto na sua chave Pix. Quando passar disso, o Basic também não tem mensalidade.',
+    r: 'Sim. O Start não tem mensalidade nem comissão da Drenux: até 30 produtos cadastrados e 30 pedidos por mês, renovando todo mês. O cliente paga pelo Mercado Pago e você paga só a tarifa deles. Quando passar disso, o Basic também não tem mensalidade.',
   },
   {
     p: 'Como a taxa é cobrada?',
@@ -145,7 +145,7 @@ export const PERGUNTAS = [
   },
   {
     p: 'Preciso de conta no Mercado Pago?',
-    r: 'Só pra receber Pix e cartão automático (Basic, Pro e Scale). A conexão é feita pelo painel em poucos cliques e o dinheiro cai na sua conta, não na nossa.',
+    r: 'Sim, em todos os planos: é por ele que o cliente paga no Pix ou no cartão. A conexão é feita pelo painel em poucos cliques e o dinheiro cai na sua conta, não na nossa.',
   },
   {
     p: 'Como funciona o frete?',
