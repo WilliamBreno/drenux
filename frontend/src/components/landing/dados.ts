@@ -153,7 +153,7 @@ export const PERGUNTAS = [
   },
   {
     p: 'Posso trocar de plano depois?',
-    r: 'A qualquer momento, direto no painel, sem multa e sem fidelidade. Subir de plano vale na hora; descer vale a partir da próxima renovação.',
+    r: 'A qualquer momento, direto no painel, sem multa e sem fidelidade. Entre Start e Basic a troca é na hora; pra Pro e Scale você passa pelo pagamento com cartão, e descer de um plano pago vale a partir da próxima renovação.',
   },
   {
     p: 'Dá pra imprimir a comanda?',

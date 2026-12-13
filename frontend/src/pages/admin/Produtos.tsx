@@ -501,7 +501,7 @@ export function Produtos() {
                 <InfoTooltip texto='Cadastra vários produtos em sequência sem fechar a tela: você preenche um, salva, adiciona fotos e variações se quiser, e já parte pro próximo — sem abrir o formulário de novo a cada item. Bom pra catálogos grandes.' />
               </div>
             )}
-            <button onClick={abrirNovo} className="btn-neu-primario">
+            <button onClick={abrirNovo} className="btn-neu-primario" data-tour="novo-produto">
               + Novo produto
             </button>
           </div>

@@ -5,6 +5,7 @@ import { useAuthStore } from '../store/authStore';
 import { Campo } from '../components/Campo';
 import { rotuloCatalogo } from '../lib/utils';
 import { NOME_PLANO } from '../lib/planos';
+import { marcarTutorialPendente } from '../store/tutorialStore';
 
 export function Cadastro() {
   const navigate = useNavigate();
@@ -45,6 +46,8 @@ export function Cadastro() {
         plano: planoDesejado,
       });
       setToken(token);
+      // Conta nova: o tutorial guiado do painel abre sozinho no primeiro acesso.
+      marcarTutorialPendente();
       navigate('/admin');
     } catch {
       setErro('Não foi possível criar a conta. Esse email já pode estar em uso.');

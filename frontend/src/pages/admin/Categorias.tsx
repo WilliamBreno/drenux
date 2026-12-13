@@ -153,6 +153,7 @@ export function Categorias() {
           <button
             onClick={abrirNovo}
             className="btn-neu-primario"
+            data-tour="nova-categoria"
           >
             + Nova categoria
           </button>

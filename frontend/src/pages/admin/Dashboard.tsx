@@ -1,9 +1,10 @@
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { useEffect } from 'react';
+import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import {
   Archive,
   Beaker,
-  BookOpen,
+  GraduationCap,
   Boxes,
   ClipboardList,
   CreditCard,
@@ -23,6 +24,8 @@ import { useAuthStore } from '../../store/authStore';
 import { useTemaAdminStore } from '../../store/temaAdminStore';
 import { useLayoutAdminStore } from '../../store/layoutAdminStore';
 import { rotuloCatalogo, rotuloCombo, cn } from '../../lib/utils';
+import { TutorialPainel } from '../../components/admin/TutorialPainel';
+import { consumirTutorialPendente, useTutorialStore } from '../../store/tutorialStore';
 
 const linksBase = [
   { to: '/admin', label: 'Início' },
@@ -64,6 +67,15 @@ export function Dashboard() {
   const preferencia = useTemaAdminStore((state) => state.preferencia);
   const alternarTema = useTemaAdminStore((state) => state.alternar);
   const larguraCompleta = useLayoutAdminStore((state) => state.larguraCompleta);
+  const abrirTutorial = useTutorialStore((state) => state.abrir);
+  const retomarTutorial = useTutorialStore((state) => state.retomar);
+  const tutorialPausado = useTutorialStore((state) => state.pausadoEm !== null);
+
+  // Primeiro acesso depois do cadastro: o tutorial guiado abre sozinho
+  // (Cadastro.tsx marca o pendente). Depois disso, só pelo botão "Tutorial".
+  useEffect(() => {
+    if (consumirTutorialPendente()) abrirTutorial(0);
+  }, [abrirTutorial]);
 
   // Só aparece pra loja que ativou o recurso — pra maioria (lojas de
   // comida) esse link não faz sentido.
@@ -121,20 +133,21 @@ export function Dashboard() {
               target="_blank"
               rel="noreferrer"
               className="text-xs text-acento hover:underline"
+              data-tour="ver-cardapio"
             >
               Ver {rotuloCatalogo(loja?.segmento_principal)} público ↗
             </a>
           )}
         </div>
         <div className="flex items-center gap-3">
-          <Link
-            to="/guia"
+          <button
+            type="button"
+            onClick={() => (tutorialPausado ? retomarTutorial() : abrirTutorial(0))}
             className="flex items-center gap-1.5 text-sm font-medium text-tinta-suave transition hover:text-acento"
           >
-            <BookOpen className="size-4" aria-hidden />
-            <span className="hidden sm:inline">Guia de início</span>
-            <span className="sm:hidden">Guia</span>
-          </Link>
+            <GraduationCap className="size-4" aria-hidden />
+            Tutorial
+          </button>
           <button
             onClick={alternarTema}
             aria-label={preferencia === 'escuro' ? 'Mudar pro modo claro' : 'Mudar pro modo escuro'}
@@ -165,6 +178,7 @@ export function Dashboard() {
               key={link.to}
               to={link.to}
               end={link.to === '/admin'}
+              data-tour={`menu-${link.to}`}
               className={({ isActive }) =>
                 cn(
                   'flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition',
@@ -184,6 +198,8 @@ export function Dashboard() {
       <main className={cn('mx-auto px-6 py-6', larguraCompleta ? 'max-w-none' : 'max-w-3xl')}>
         <Outlet />
       </main>
+
+      <TutorialPainel />
     </div>
   );
 }

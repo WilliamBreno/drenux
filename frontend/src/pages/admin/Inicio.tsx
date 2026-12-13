@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { buscarDashboard, buscarLoja, listarProdutos, statusMercadoPago, buscarResumoPeriodo } from '../../api/admin';
 import { PLANOS, planoMaisBarato, custoPlano, NOME_PLANO } from '../../lib/planos';
 import { HistoricoClienteModal } from '../../components/admin/HistoricoClienteModal';
+import { useTutorialStore } from '../../store/tutorialStore';
 import {
   LineChart, Line, BarChart, Bar,
   XAxis, YAxis, CartesianGrid, Tooltip,
@@ -98,6 +99,7 @@ export function Inicio() {
     refetchInterval: 60_000, // atualiza a cada 1 min
   });
   const { data: loja } = useQuery({ queryKey: ['loja'], queryFn: buscarLoja });
+  const abrirTutorial = useTutorialStore((s) => s.abrir);
   const { data: produtos } = useQuery({ queryKey: ['produtos'], queryFn: listarProdutos });
   const { data: mercadoPagoStatus } = useQuery({ queryKey: ['mercadopago-status'], queryFn: statusMercadoPago });
 
@@ -175,8 +177,11 @@ export function Inicio() {
   // verdade já foi feito só porque a resposta ainda não chegou.
   const pagamentoConectado = mercadoPagoStatus?.mercadopago_conectado ?? false;
   const temProdutos = (produtos?.length ?? 0) > 0;
-  const onboardingCarregado = mercadoPagoStatus !== undefined && produtos !== undefined;
-  const mostrarOnboarding = onboardingCarregado && (!pagamentoConectado || !temProdutos);
+  const temWhatsapp = !!loja?.whatsapp_numero;
+  const temLogo = !!loja?.logo_url;
+  const onboardingCarregado = mercadoPagoStatus !== undefined && produtos !== undefined && loja !== undefined;
+  const passosFeitos = [pagamentoConectado, temWhatsapp, temLogo, temProdutos].filter(Boolean).length;
+  const mostrarOnboarding = onboardingCarregado && passosFeitos < 4;
 
   return (
     <div className="space-y-6">
@@ -184,13 +189,36 @@ export function Inicio() {
 
       {mostrarOnboarding && (
         <div className="space-y-2 rounded-2xl border border-acento/30 bg-acento/5 p-4">
-          <p className="text-sm font-semibold text-tinta">Primeiros passos</p>
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-sm font-semibold text-tinta">Primeiros passos · {passosFeitos} de 4</p>
+            <button
+              type="button"
+              onClick={() => abrirTutorial(0)}
+              className="text-xs font-semibold text-acento hover:underline"
+            >
+              Ver tutorial guiado
+            </button>
+          </div>
           <PassoOnboarding
             feito={pagamentoConectado}
             titulo="Conectar Mercado Pago"
             descricao="O mais importante — sem isso, nenhum cliente consegue pagar um pedido."
             to="/admin/configuracoes"
             cta="Conectar"
+          />
+          <PassoOnboarding
+            feito={temWhatsapp}
+            titulo="Informar o WhatsApp dos avisos"
+            descricao="É nesse número que cada pedido pago chega."
+            to="/admin/configuracoes"
+            cta="Informar"
+          />
+          <PassoOnboarding
+            feito={temLogo}
+            titulo="Colocar a logo da loja"
+            descricao="Ela aparece no topo do seu cardápio."
+            to="/admin/configuracoes"
+            cta="Enviar"
           />
           <PassoOnboarding
             feito={temProdutos}

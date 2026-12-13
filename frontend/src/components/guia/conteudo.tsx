@@ -256,7 +256,10 @@ export const ETAPAS_GUIA: EtapaGuia[] = [
         {b(`Scale (${brl(scale.mensal)}/mês):`)} tudo do Pro, mais estoque completo, insumos e ficha técnica. Taxa de{' '}
         {pct(scale.faixas[0].taxa)}.
       </>,
-      <>Subir de plano vale na hora; descer vale a partir da próxima renovação.</>,
+      <>
+        Entre Start e Basic a troca é na hora. Pra Pro e Scale você passa pelo pagamento com cartão, e descer de um plano
+        pago vale a partir da próxima renovação.
+      </>,
     ],
     dica: <>A calculadora da página inicial mostra quanto cada plano custaria com o seu faturamento.</>,
     acao: { rotulo: 'Abrir Meu Plano', para: '/admin/meu-plano' },
