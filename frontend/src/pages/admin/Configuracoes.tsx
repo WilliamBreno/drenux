@@ -252,7 +252,7 @@ export function Configuracoes() {
       <h1 className="font-display text-2xl tracking-wide text-tinta">Configurações</h1>
 
       {/* Pagamento */}
-      <section className="rounded-2xl bg-superficie p-5 shadow-sm">
+      <section data-tour="pagamento" className="rounded-2xl bg-superficie p-5 shadow-sm">
         <h2 className="font-display text-lg tracking-wide text-tinta">Pagamento</h2>
         <p className="mt-1 text-sm text-tinta-suave">
           O Mercado Pago processa os pagamentos dos seus pedidos e te paga direto na sua conta.
@@ -276,7 +276,7 @@ export function Configuracoes() {
         <h2 className="font-display text-lg tracking-wide text-tinta">Loja</h2>
 
         {/* Logo */}
-        <div>
+        <div data-tour="logo">
           <span className="mb-2 block text-xs font-medium uppercase tracking-wide text-tinta-suave">Logo da loja</span>
           <div className="flex items-center gap-4">
             <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-dashed border-tinta/25 bg-fundo">
@@ -345,6 +345,7 @@ export function Configuracoes() {
         </div>
 
         {/* WhatsApp */}
+        <div data-tour="whatsapp">
         <Campo label="WhatsApp pra receber avisos de pedido">
           <Input
             required
@@ -355,9 +356,10 @@ export function Configuracoes() {
           />
           <span className="mt-1 block text-xs text-tinta-suave">DDI + DDD + número (ex: 5579999999999).</span>
         </Campo>
+        </div>
 
         {/* Modo de pedido */}
-        <div className="space-y-3 rounded-xl border border-tinta/10 bg-fundo p-4">
+        <div data-tour="modo-pedido" className="space-y-3 rounded-xl border border-tinta/10 bg-fundo p-4">
           <p className="text-xs font-medium uppercase tracking-wide text-tinta-suave">Modo de pedido</p>
           <div className="flex flex-col gap-2">
             <label className="flex items-start gap-3 cursor-pointer">
@@ -441,7 +443,7 @@ export function Configuracoes() {
         </div>
 
         {/* Modos de recebimento */}
-        <div className="space-y-3 rounded-xl border border-tinta/10 bg-fundo p-4">
+        <div data-tour="recebimento" className="space-y-3 rounded-xl border border-tinta/10 bg-fundo p-4">
           <p className="text-xs font-medium uppercase tracking-wide text-tinta-suave">Modos de recebimento</p>
 
           <label className="flex items-center gap-2 cursor-pointer">
@@ -679,6 +681,7 @@ export function Configuracoes() {
           type="submit"
           disabled={mutSalvar.isPending}
           className="btn-neu-primario"
+          data-tour="salvar"
         >
           {mutSalvar.isPending ? 'Salvando...' : 'Salvar'}
         </button>
@@ -703,7 +706,11 @@ export function Configuracoes() {
         </div>
       </section>
 
-      {loja && <QRCodeCardapio slug={loja.slug} nomeLoja={loja.nome} segmentoLoja={loja.segmento_principal} />}
+      {loja && (
+        <div data-tour="qrcode">
+          <QRCodeCardapio slug={loja.slug} nomeLoja={loja.nome} segmentoLoja={loja.segmento_principal} />
+        </div>
+      )}
     </div>
   );
 }

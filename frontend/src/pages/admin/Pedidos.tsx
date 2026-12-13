@@ -307,7 +307,7 @@ export function Pedidos() {
       <div className="flex items-center justify-between gap-3">
         <h1 className="font-display text-2xl tracking-wide text-tinta">Pedidos</h1>
         <StatusImpressoraBluetooth />
-        <div className="flex shrink-0 gap-1 rounded-full bg-superficie p-1 shadow-sm">
+        <div data-tour="pedidos-visao" className="flex shrink-0 gap-1 rounded-full bg-superficie p-1 shadow-sm">
           <button
             onClick={() => setVisualizacao('lista')}
             className={`rounded-full px-3 py-1 text-xs font-semibold transition ${visualizacao === 'lista' ? 'bg-acento text-texto-claro' : 'text-tinta-suave'}`}
